@@ -1,0 +1,70 @@
+"""
+数据源配置 - 可插拔数据源声明
+==============================
+每个数据源独立配置，包含命令模板/优先级/回退策略。
+新增数据源只需在此文件中添加一个新条目，无需修改代码。
+"""
+
+DATA_SOURCES = {
+    "westock": {
+        "type": "cli",
+        "priority": 1,                          # 主数据源
+        "command_template": "westock-data {subcommand} {codes} {options}",
+        "batch_size": 30,                        # 每批最大请求数
+        "timeout": 30,                           # 超时秒数
+        "subcommands": {
+            "technical":      "--group macd,kdj,rsi,ma",
+            "fund_flow":      "",
+            "quote":          "",
+            "margin":         "",
+            "finance_lrb":    "--type lrb --num 4",
+            "finance_xjll":   "--type xjll --num 4",
+            "sector":         "ranking industry_list_sw1 --limit 30",
+            "notice":         "list --limit 5",
+            "kline":          "--limit=120 --fq=qfq",
+        },
+    },
+    "westock_tool": {
+        "type": "cli",
+        "priority": 1,                          # 主数据源(策略筛选)
+        "command_template": "westock-tool strategy {strategies} --limit {limit}",
+        "strategies": "macd_golden,ma_long,major_force",
+        "fallback_threshold": 50,               # 策略交集<50只时降级
+        "fallback_strategy": "macd_golden",      # 降级为单策略宽筛
+    },
+    "tdx": {
+        "type": "mcp",
+        "priority": 2,                          # 回退数据源
+        "server_name": "tdx-connector",
+        "tools": {
+            "quotes": "tdx_quotes",
+            "api_data": "tdx_api_data",
+        },
+    },
+    "neodata": {
+        "type": "mcp",
+        "priority": 3,                          # 补充数据源（自然语言搜索）
+        "server_name": "neodata-financial-search",
+        "tools": {
+            "search": "neodata-financial-search",
+        },
+    },
+    "zzshare": {
+        "type": "python_lib",
+        "priority": 2,                          # 与tdx同优先级，作为补数/替代源
+        "description": "zzshare A股量化数据接口(免费/开箱即用)",
+    },
+    "baostock": {
+        "type": "python_lib",
+        "priority": 2,                          # 与tdx同优先级
+        "description": "Baostock 免费证券数据(行情/财务/行业分类)",
+    },
+    "tdx2db": {
+        "type": "duckdb",
+        "priority": 2,                          # 本地数据库源（与tdx同优先级）
+        "db_path": "E:/tdx/tdx.db",
+        "tdx2db_path": "E:/tdx/tdx2db.exe",
+        "dayfiledir": "",                       # 通达信日线目录，由用户设置
+        "description": "通过tdx2db导入通达信数据到DuckDB",
+    },
+}

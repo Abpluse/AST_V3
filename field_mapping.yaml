@@ -1,0 +1,222 @@
+# 字段映射配置 - 数据源键名 → Stock统一属性名
+# 映射规则以配置驱动，不在代码中硬编码。
+field_mappings:
+  westock:
+    price:
+      raw_keys: ["price", "last"]
+    change_pct:
+      raw_keys: ["change_percent", "change_pct"]
+    change_5d:
+      raw_keys: ["change_5d", "change_percent_5d"]
+    chg_60d:
+      raw_keys: ["chg_60d", "change_percent_60d"]
+    turnover:
+      raw_keys: ["turnover", "turnover_rate", "换手率"]
+    circ_market_cap:
+      raw_keys: ["circulating_market_cap", "circ_market_cap"]
+      converter: "yi_to_yuan"
+    avg_amount:
+      raw_keys: ["amount"]
+      converter: "yi_to_yuan"
+    dif:
+      raw_keys: ["macd.DIF"]
+    dea:
+      raw_keys: ["macd.DEA"]
+    macd_hist:
+      raw_keys: ["macd.BAR"]
+    kdj_k:
+      raw_keys: ["kdj.KDJ_K"]
+    kdj_d:
+      raw_keys: ["kdj.KDJ_D"]
+    kdj_j:
+      raw_keys: ["kdj.KDJ_J"]
+    rsi_6:
+      raw_keys: ["rsi.RSI_6"]
+    ma5:
+      raw_keys: ["ma.MA_5"]
+    ma10:
+      raw_keys: ["ma.MA_10"]
+    ma20:
+      raw_keys: ["ma.MA_20"]
+    main_net_flow:
+      raw_keys: ["MainNetFlow"]
+    jumbo_net_flow:
+      raw_keys: ["JumboNetFlow"]
+    main_flow_5d:
+      raw_keys: ["MainNetFlow5D"]
+    margin_day_chg:
+      raw_keys: ["FinanceValueDOD"]
+    pe_lyr:
+      raw_keys: ["pe_lyr"]
+  tdx:
+    price:
+      raw_keys: ["last"]
+    dif:
+      raw_keys: ["CAST_DIF"]
+    main_net_flow:
+      raw_keys: ["CAZAF"]
+    change_5d:
+      raw_keys: ["change_5d"]
+    chg_60d:
+      raw_keys: ["chg_60d"]
+    turnover:
+      raw_keys: ["turnover"]
+    mfi:
+      raw_keys: ["mfi"]
+    adx:
+      raw_keys: ["adx"]
+    di_plus:
+      raw_keys: ["di_plus"]
+    di_minus:
+      raw_keys: ["di_minus"]
+    atr_pct:
+      raw_keys: ["atr_pct"]
+    support_level:
+      raw_keys: ["support_level"]
+    resistance_level:
+      raw_keys: ["resistance_level"]
+  neodata: {}
+  zzshare:
+    price:
+      raw_keys: ["close", "price", "last"]
+    change_pct:
+      raw_keys: ["pct_chg", "change_percent", "change_pct"]
+    change_5d:
+      raw_keys: ["change_5d", "chg_5d"]
+    chg_60d:
+      raw_keys: ["chg_60d", "change_60d"]
+    turnover:
+      raw_keys: ["turnover", "turnover_rate", "换手率"]
+    avg_amount:
+      raw_keys: ["amount", "AMOUNT"]
+      converter: "yi_to_yuan"
+    circ_market_cap:
+      raw_keys: ["circ_market_cap", "circulating_market_cap", "流通市值"]
+      converter: "yi_to_yuan"
+    pe_lyr:
+      raw_keys: ["pe_lyr", "PE", "pe"]
+    dif:
+      raw_keys: ["macd.DIF", "DIF", "CAST_DIF"]
+    dea:
+      raw_keys: ["macd.DEA", "DEA"]
+    macd_hist:
+      raw_keys: ["macd.BAR", "BAR", "MACD"]
+    kdj_k:
+      raw_keys: ["kdj.KDJ_K", "KDJ_K"]
+    kdj_d:
+      raw_keys: ["kdj.KDJ_D", "KDJ_D"]
+    kdj_j:
+      raw_keys: ["kdj.KDJ_J", "KDJ_J"]
+    rsi_6:
+      raw_keys: ["rsi.RSI_6", "RSI_6", "RSI"]
+    mfi:
+      raw_keys: ["mfi", "MFI"]
+    adx:
+      raw_keys: ["adx", "ADX", "DX_ADX"]
+    di_plus:
+      raw_keys: ["di_plus", "DI_PLUS", "PLUS_DI"]
+    di_minus:
+      raw_keys: ["di_minus", "DI_MINUS", "MINUS_DI"]
+    ma5:
+      raw_keys: ["ma.MA_5", "MA_5", "ma5"]
+    ma10:
+      raw_keys: ["ma.MA_10", "MA_10", "ma10"]
+    ma20:
+      raw_keys: ["ma.MA_20", "MA_20", "ma20"]
+  tdx2db:
+    price:
+      raw_keys: ["close", "price", "last"]
+    change_pct:
+      raw_keys: ["change_percent", "change_pct"]
+    change_5d:
+      raw_keys: ["change_5d", "chg_5d"]
+    chg_60d:
+      raw_keys: ["chg_60d", "change_60d"]
+    turnover:
+      raw_keys: ["turnover", "turnover_rate", "换手率"]
+    circ_market_cap:
+      raw_keys: ["circulating_market_cap", "circ_market_cap", "流通市值"]
+      converter: "yi_to_yuan"
+    avg_amount:
+      raw_keys: ["amount", "AMOUNT"]
+      converter: "yi_to_yuan"
+    pe_lyr:
+      raw_keys: ["pe_lyr", "PE", "pe"]
+    dif:
+      raw_keys: ["macd.DIF", "DIF", "CAST_DIF"]
+    dea:
+      raw_keys: ["macd.DEA", "DEA"]
+    macd_hist:
+      raw_keys: ["macd.BAR", "BAR", "MACD"]
+    kdj_k:
+      raw_keys: ["kdj.KDJ_K", "KDJ_K"]
+    kdj_d:
+      raw_keys: ["kdj.KDJ_D", "KDJ_D"]
+    kdj_j:
+      raw_keys: ["kdj.KDJ_J", "KDJ_J"]
+    rsi_6:
+      raw_keys: ["rsi.RSI_6", "RSI_6", "RSI"]
+    mfi:
+      raw_keys: ["mfi", "MFI"]
+    adx:
+      raw_keys: ["adx", "ADX", "DX_ADX"]
+    di_plus:
+      raw_keys: ["di_plus", "DI_PLUS", "PLUS_DI"]
+    di_minus:
+      raw_keys: ["di_minus", "DI_MINUS", "MINUS_DI"]
+    ma5:
+      raw_keys: ["ma.MA_5", "MA_5", "ma5"]
+    ma10:
+      raw_keys: ["ma.MA_10", "MA_10", "ma10"]
+    ma20:
+      raw_keys: ["ma.MA_20", "MA_20", "ma20"]
+  baostock:
+    price:
+      raw_keys: ["close", "price", "last"]
+    change_pct:
+      raw_keys: ["pctChg", "change_percent", "change_pct"]
+    change_5d:
+      raw_keys: ["change_5d", "chg_5d"]
+    chg_60d:
+      raw_keys: ["chg_60d", "change_60d"]
+    turnover:
+      raw_keys: ["turn", "turnover", "turnover_rate"]
+    avg_amount:
+      raw_keys: ["amount", "AMOUNT"]
+    pe_lyr:
+      raw_keys: ["peTTM", "pe_lyr", "PE"]
+    dif:
+      raw_keys: ["macd.DIF", "DIF", "CAST_DIF"]
+    dea:
+      raw_keys: ["macd.DEA", "DEA"]
+    macd_hist:
+      raw_keys: ["macd.BAR", "BAR", "MACD"]
+    kdj_k:
+      raw_keys: ["kdj.KDJ_K", "KDJ_K"]
+    kdj_d:
+      raw_keys: ["kdj.KDJ_D", "KDJ_D"]
+    kdj_j:
+      raw_keys: ["kdj.KDJ_J", "KDJ_J"]
+    rsi_6:
+      raw_keys: ["rsi.RSI_6", "RSI_6", "RSI"]
+    mfi:
+      raw_keys: ["mfi", "MFI"]
+    adx:
+      raw_keys: ["adx", "ADX", "DX_ADX"]
+    di_plus:
+      raw_keys: ["di_plus", "DI_PLUS", "PLUS_DI"]
+    di_minus:
+      raw_keys: ["di_minus", "DI_MINUS", "MINUS_DI"]
+    ma5:
+      raw_keys: ["ma.MA_5", "MA_5", "ma5"]
+    ma10:
+      raw_keys: ["ma.MA_10", "MA_10", "ma10"]
+    ma20:
+      raw_keys: ["ma.MA_20", "MA_20", "ma20"]
+converters:
+  yi_to_yuan:
+    operation: "multiply"
+    factor: 100000000
+  pct_to_decimal:
+    operation: "divide"
+    factor: 100

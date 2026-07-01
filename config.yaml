@@ -1,0 +1,180 @@
+# ============================================
+# 选股系统全局配置
+# ============================================
+# 此文件是配置驱动中心。
+# 修改此文件后重读配置生效（无需修改代码）。
+# 若此文件缺失，系统将自动回退到 config.py 中的硬编码默认值。
+
+# 6.1 池容量
+pool:
+  A_MAX: 100              # L1活跃池最大数量
+  A_MIN: 50               # L1活跃池触发Stage2兜底的最小阈值
+  B_MAX: 15               # L2观察池最大数量
+  C_MAX: 5                # L3精选池最大数量
+  L1_TARGET_MIN: 10       # L1目标最小数量(低于则触发Stage3)
+  MAX_CANDIDATES: 200     # 候选池上限
+  STRATEGY_LIMIT: 300     # 单策略返回上限
+
+# 6.2 过滤阈值
+filter:
+  VOLUME_MIN: 30000000              # 最小日均成交额 3000万
+  MKT_CAP_MIN: 1000000000           # 最小流通市值 10亿
+  MAIN_FLOW_MIN: 0                  # 主力净流入最低要求 0
+  MAIN_FLOW_FALLBACK: -300000000    # 主力净流入兜底阈值 -3亿
+  EXCLUDED_PREFIXES: ['688', '689', '300', '301', '302']  # 排除板块前缀
+  BREAKOUT_LOW: 2.0                 # MACD突破最低涨幅%
+  BREAKOUT_HIGH: 9.0                # MACD突破最高涨幅%
+  LIMIT_UP_PCT: 9.5                 # 涨停判定阈值(%)
+  L2_MAIN_FLOW_5D_EXCLUDE: -100000000   # 5日主力流出排除 -1亿
+  L2_LHB_NET_BUY: 300000000             # 龙虎榜净买阈值 3亿
+  L2_LHB_MARGIN_DAY_CHG: 10.0           # 龙虎榜融资日增 10%
+  L2_M14_KDJ_J: 110                     # M14 KDJ_J超买阈值
+  L2_M14_RSI_6: 85                      # M14 RSI_6超买阈值
+  L2_M25_CONC_THRESHOLD: 0.3            # 同板块集中度 30%
+
+# 6.3 评分参数
+scoring:
+  # 9维权重（总和=1.0）
+  weights:
+    sector: 0.15      # 板块强度 15%
+    macd: 0.20        # MACD 20%
+    kdj: 0.13         # KDJ 13%
+    rsi: 0.04         # RSI 4%
+    fund: 0.22        # 资金流M39 22%
+    trend: 0.02       # 5日趋势 2%
+    risk: 0.06        # 次日风险 6%
+    conc: 0.04        # 集中度 4%
+    chan: 0.14        # 缠论结构 14%
+
+  # 各维度满分
+  max_scores:
+    sector: 18
+    macd: 22
+    kdj: 15
+    rsi: 5
+    fund: 25
+    trend: 3
+    risk: 7
+    conc: 5
+    chan: 14
+
+  # KDJ自适应触发线
+  KDJ_TRIGGER_STRONG: 110    # 强势市场
+  KDJ_TRIGGER_NEUTRAL: 105   # 中性市场
+  KDJ_TRIGGER_WEAK: 100      # 弱势市场
+
+  # M39资金分级修正系数
+  M39_MULTIPLIER:
+    A+: 1.1    # 三正
+    A: 1.0     # 双正
+    B-: 0.7    # 双正+龙虎卖
+    B: 0.8     # 单正
+    C: 0.6     # 5日正
+    D: 0.3     # 双负
+
+  # 止盈卖出比例
+  TP_WEIGHTS: [0.5, 0.3, 0.2]    # TP1/TP2/TP3
+
+  # M50修正
+  M50_THRESHOLD_LOW: -1.0
+  M50_THRESHOLD_HIGH: 1.0
+  M50_MULTIPLIER: 0.8
+
+  # M51修正
+  M51_SECTOR_DROP: -5.0      # 板块日跌幅<-5%
+
+  # M22假金叉
+  M22_MIN_CHANGE_3D: 1.0     # 3日涨幅<1%
+  M22_PENALTY: 5             # 扣5分
+
+  # M44 ADX趋势强度
+  ADX_STRONG_TREND: 40       # 强趋势阈值
+  ADX_NO_TREND: 25           # 无趋势阈值
+
+  # M12b 60日涨跌幅获利盘惩罚
+  CHG60_HIGH_PROFIT: 0.80    # 80%高获利盘
+  CHG60_EXTREME_PROFIT: 1.00 # 100%极高获利盘
+
+  # M46 换手率
+  TURNOVER_HIGH_THRESHOLD: 0.10  # 10%
+
+  # M45 板块回吐比
+  SECTOR_RETRACE_RATIO: 2.0
+
+  # M39b 超大单限制
+  MAINFLOW_OVERSIZE_LIMIT: 1000000000  # 10亿
+
+# 6.4 否决参数
+veto:
+  M32_MAIN_FLOW: -300000000          # 涨停主力流出>3亿
+  M34_FLOW_5D: -500000000           # 5日主力流出>5亿
+  M34_RSI: 70                       # RSI>70
+  M21_BASE_THRESHOLD: 300000000     # M21基础阈值 3亿
+  M43_BAR_SHRINK: 0.80             # MACD柱缩>80%
+
+# 6.5 操作计划参数
+plan:
+  # 仓位查表
+  POSITION_MAP:
+    85: 0.12   # score>=85 → 12%
+    70: 0.08   # score>=70 → 8%
+    60: 0.05   # score>=60 → 5%
+    0: 0.03    # score<60  → 3%
+
+  # 持股天数查表
+  HOLD_DAYS_MAP:
+    85: 2      # score>=85 → 2天
+    70: 3      # score>=70 → 3天
+    0: 5       # score<70  → 5天
+
+  # 止盈系数查表
+  TP_SCORE_MAP:
+    85: [1.10, 1.17, 1.25]
+    80: [1.08, 1.14, 1.21]
+    70: [1.06, 1.11, 1.17]
+    0:  [1.04, 1.08, 1.12]
+
+  ATR_STOP_MULT: 2.0
+  HARD_FLOOR: 0.93              # 93%
+  MA20_FLOOR_MULT: 0.96         # MA20×0.96
+  SUPPORT_BUFFER: 0.02          # 2%
+  RESISTANCE_BUFFER: 0.02       # 2%
+  STOP_LOSS_MIN_PCT: 0.03       # 3%
+  STOP_LOSS_MAX_PCT: 0.10       # 10%
+  TARGET_PRICE_MIN_PCT: 0.05    # 5%
+  TARGET_PRICE_MAX_PCT: 0.20    # 20%
+  M26_CASH_RESERVE: 0.10         # 现金保留10%
+  SECTOR_MAX_POSITION_PCT: 0.25  # 同板块上限25%
+  SINGLE_STOCK_MAX_POSITION: 0.12  # 单只上限12%
+  OBSERVATION_POSITION_MULT: 0.6   # 观察期折减
+  VOLATILITY_REDUCE_HIGH: 0.03
+  VOLATILITY_REDUCE_MED: 0.02
+  VOLATILITY_MULT_HIGH: 0.5
+  VOLATILITY_MULT_MED: 0.8
+  VOLATILITY_MULT_LOW: 1.0
+
+# 6.6 缠论参数
+chan:
+  BULLISH_TP_MULT: 1.05
+  BULLISH_SL_MULT: 1.05
+  BEARISH_TP_MULT: 0.92
+  TOP_DIV_TP_MULT: 0.85
+  TOP_DIV_SL_MULT: 0.85
+
+  BEARISH_POSITION_MAP:
+    80: 0.06
+    70: 0.04
+    0: 0.02
+
+  TOP_DIV_MAX_POS: 0.02
+  M60_DIF_PEAK_MULT: 0.85
+  M60_LOOKBACK_DAYS: 20
+  M60_TOP_DIV_DAYS: 5
+  BULLISH_LOOKBACK: 20
+  TOP_DIVISION_LOOKBACK: 10
+  KLINES: 120
+  SCORE_TREND_MAX: 4
+  SCORE_BSP_MAX: 5
+  SCORE_ZS_MAX: 3
+  SCORE_PENALTY: -5
+  SCORE_TOP_DIV_DAYS: 20

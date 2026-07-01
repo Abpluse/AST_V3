@@ -1,0 +1,7 @@
+schema_version: 1
+module_path: dependency_management
+title: 依赖管理：无声明式依赖清单的扁平脚本工程
+scope: []
+source_files: []
+depends_on: []
+related_to: []
