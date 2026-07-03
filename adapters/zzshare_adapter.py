@@ -275,7 +275,7 @@ class ZzshareAdapter(ABC):
                         if net_buy:
                             result[code] = {"lhb_net_buy": float(net_buy)}
                             break
-                        # QQ: 实际数据格式需确认, 这里先处理常见格式
+                        # 备选字段: 尝试多种可能的键名
                         for key in ["net_buy", "net_amount", "buy_amount", "净买入"]:
                             if key in item:
                                 try:
@@ -283,8 +283,6 @@ class ZzshareAdapter(ABC):
                                     break
                                 except (ValueError, TypeError):
                                     continue
-                            if key in result:
-                                break
 
             except Exception as e:
                 logger.debug(f"zzshare lhb_stock_history 失败 [{code}]: {e}")
@@ -420,22 +418,29 @@ class ZzshareAdapter(ABC):
         if not code:
             return None
         code = code.strip()
+
+        # 代码过短无法转换
+        if len(code) < 2:
+            logger.warning(f"代码过短无法转换: {code}")
+            return None
+
         # 如果已经是 ts_code 格式, 直接返回
         if "." in code and code.split(".")[-1] in ("SH", "SZ", "BJ"):
             return code.upper()
 
-        # 转换 sz/s h 前缀
+        # 转换 sz/sh/bj 前缀
         if code.lower().startswith("sz"):
             num_part = code[2:]
-            if num_part.startswith(("0", "3")):
+            if num_part and num_part.startswith(("0", "3")):
                 return f"{num_part}.SZ"
         elif code.lower().startswith("sh"):
             num_part = code[2:]
-            if num_part.startswith(("6", "5")):
+            if num_part and num_part.startswith(("6", "5")):
                 return f"{num_part}.SH"
         elif code.lower().startswith("bj"):
             num_part = code[2:]
-            return f"{num_part}.BJ"
+            if num_part:
+                return f"{num_part}.BJ"
 
         # 纯数字代码, 根据规则判断
         if code.startswith(("6", "5")):

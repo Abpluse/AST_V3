@@ -48,6 +48,10 @@ field_mappings:
       raw_keys: ["FinanceValueDOD"]
     pe_lyr:
       raw_keys: ["pe_lyr"]
+    name:
+      raw_keys: ["name"]
+    sector:
+      raw_keys: ["sector"]
   tdx:
     price:
       raw_keys: ["last"]
@@ -95,6 +99,10 @@ field_mappings:
       converter: "yi_to_yuan"
     pe_lyr:
       raw_keys: ["pe_lyr", "PE", "pe"]
+    name:
+      raw_keys: ["name"]
+    sector:
+      raw_keys: ["industry", "sector"]
     dif:
       raw_keys: ["macd.DIF", "DIF", "CAST_DIF"]
     dea:
@@ -122,101 +130,111 @@ field_mappings:
     ma10:
       raw_keys: ["ma.MA_10", "MA_10", "ma10"]
     ma20:
-      raw_keys: ["ma.MA_20", "MA_20", "ma20"]
+      raw_keys: [ma.MA_20, MA_20, ma20]
   tdx2db:
     price:
-      raw_keys: ["close", "price", "last"]
+      raw_keys: [close, price, last]
     change_pct:
-      raw_keys: ["change_percent", "change_pct"]
+      raw_keys: [change_percent, change_pct]
     change_5d:
-      raw_keys: ["change_5d", "chg_5d"]
+      raw_keys: [change_5d, chg_5d]
     chg_60d:
-      raw_keys: ["chg_60d", "change_60d"]
+      raw_keys: [chg_60d, change_60d]
     turnover:
-      raw_keys: ["turnover", "turnover_rate", "换手率"]
+      raw_keys: [turnover, turnover_rate, \u6362\u624b\u7387]
     circ_market_cap:
-      raw_keys: ["circulating_market_cap", "circ_market_cap", "流通市值"]
-      converter: "yi_to_yuan"
+      raw_keys: [circulating_market_cap, circ_market_cap, \u6d41\u901a\u5e02\u503c]
+      converter: yi_to_yuan
     avg_amount:
-      raw_keys: ["amount", "AMOUNT"]
-      converter: "yi_to_yuan"
+      raw_keys: [amount, AMOUNT]
+      converter: yi_to_yuan
     pe_lyr:
-      raw_keys: ["pe_lyr", "PE", "pe"]
+      raw_keys: [pe_lyr, PE, pe]
+    name:
+      raw_keys: [name]
+    sector:
+      raw_keys: [industry, sector]
     dif:
-      raw_keys: ["macd.DIF", "DIF", "CAST_DIF"]
+      raw_keys: [macd.DIF, DIF, CAST_DIF]
     dea:
-      raw_keys: ["macd.DEA", "DEA"]
+      raw_keys: [macd.DEA, DEA]
     macd_hist:
-      raw_keys: ["macd.BAR", "BAR", "MACD"]
+      raw_keys: [macd.BAR, BAR, MACD]
     kdj_k:
-      raw_keys: ["kdj.KDJ_K", "KDJ_K"]
+      raw_keys: [kdj.KDJ_K, KDJ_K]
     kdj_d:
-      raw_keys: ["kdj.KDJ_D", "KDJ_D"]
+      raw_keys: [kdj.KDJ_D, KDJ_D]
     kdj_j:
-      raw_keys: ["kdj.KDJ_J", "KDJ_J"]
+      raw_keys: [kdj.KDJ_J, KDJ_J]
     rsi_6:
-      raw_keys: ["rsi.RSI_6", "RSI_6", "RSI"]
+      raw_keys: [rsi.RSI_6, RSI_6, RSI]
     mfi:
-      raw_keys: ["mfi", "MFI"]
+      raw_keys: [mfi, MFI]
     adx:
-      raw_keys: ["adx", "ADX", "DX_ADX"]
+      raw_keys: [adx, ADX, DX_ADX]
     di_plus:
-      raw_keys: ["di_plus", "DI_PLUS", "PLUS_DI"]
+      raw_keys: [di_plus, DI_PLUS, PLUS_DI]
     di_minus:
-      raw_keys: ["di_minus", "DI_MINUS", "MINUS_DI"]
+      raw_keys: [di_minus, DI_MINUS, MINUS_DI]
     ma5:
-      raw_keys: ["ma.MA_5", "MA_5", "ma5"]
+      raw_keys: [ma.MA_5, MA_5, ma5]
     ma10:
-      raw_keys: ["ma.MA_10", "MA_10", "ma10"]
+      raw_keys: [ma.MA_10, MA_10, ma10]
     ma20:
-      raw_keys: ["ma.MA_20", "MA_20", "ma20"]
+      raw_keys: [ma.MA_20, MA_20, ma20]
   baostock:
     price:
-      raw_keys: ["close", "price", "last"]
+      raw_keys: [close, price, last]
     change_pct:
-      raw_keys: ["pctChg", "change_percent", "change_pct"]
+      raw_keys: [pctChg, change_percent, change_pct]
     change_5d:
-      raw_keys: ["change_5d", "chg_5d"]
+      raw_keys: [change_5d, chg_5d]
     chg_60d:
-      raw_keys: ["chg_60d", "change_60d"]
+      raw_keys: [chg_60d, change_60d]
     turnover:
-      raw_keys: ["turn", "turnover", "turnover_rate"]
+      raw_keys: [turn, turnover, turnover_rate]
     avg_amount:
-      raw_keys: ["amount", "AMOUNT"]
+      raw_keys: [amount, AMOUNT]
     pe_lyr:
-      raw_keys: ["peTTM", "pe_lyr", "PE"]
+      raw_keys: [peTTM, pe_lyr, PE]
+    is_st:
+      raw_keys: [isST, is_st]
+    name:
+      raw_keys: [code_name, name]
+    sector:
+      raw_keys: [industry, sector]
     dif:
-      raw_keys: ["macd.DIF", "DIF", "CAST_DIF"]
+      raw_keys: [macd.DIF, DIF, CAST_DIF]
     dea:
-      raw_keys: ["macd.DEA", "DEA"]
+      raw_keys: [macd.DEA, DEA]
     macd_hist:
-      raw_keys: ["macd.BAR", "BAR", "MACD"]
+      raw_keys: [macd.BAR, BAR, MACD]
     kdj_k:
-      raw_keys: ["kdj.KDJ_K", "KDJ_K"]
+      raw_keys: [kdj.KDJ_K, KDJ_K]
     kdj_d:
-      raw_keys: ["kdj.KDJ_D", "KDJ_D"]
+      raw_keys: [kdj.KDJ_D, KDJ_D]
     kdj_j:
-      raw_keys: ["kdj.KDJ_J", "KDJ_J"]
+      raw_keys: [kdj.KDJ_J, KDJ_J]
     rsi_6:
-      raw_keys: ["rsi.RSI_6", "RSI_6", "RSI"]
+      raw_keys: [rsi.RSI_6, RSI_6, RSI]
     mfi:
-      raw_keys: ["mfi", "MFI"]
+      raw_keys: [mfi, MFI]
     adx:
-      raw_keys: ["adx", "ADX", "DX_ADX"]
+      raw_keys: [adx, ADX, DX_ADX]
     di_plus:
-      raw_keys: ["di_plus", "DI_PLUS", "PLUS_DI"]
+      raw_keys: [di_plus, DI_PLUS, PLUS_DI]
     di_minus:
-      raw_keys: ["di_minus", "DI_MINUS", "MINUS_DI"]
+      raw_keys: [di_minus, DI_MINUS, MINUS_DI]
     ma5:
-      raw_keys: ["ma.MA_5", "MA_5", "ma5"]
+      raw_keys: [ma.MA_5, MA_5, ma5]
     ma10:
-      raw_keys: ["ma.MA_10", "MA_10", "ma10"]
+      raw_keys: [ma.MA_10, MA_10, ma10]
     ma20:
-      raw_keys: ["ma.MA_20", "MA_20", "ma20"]
+      raw_keys: [ma.MA_20, MA_20, ma20]
 converters:
   yi_to_yuan:
-    operation: "multiply"
+    operation: multiply
     factor: 100000000
   pct_to_decimal:
-    operation: "divide"
+    operation: divide
     factor: 100

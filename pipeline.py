@@ -14,6 +14,7 @@ import logging
 from typing import List, Optional, Dict
 from models import Stock, OperationPlan, PoolSnapshot
 from filters import filter_pool_L1, filter_pool_L2
+from prefilter import filter_pool_1
 from scoring import score_pool_L3
 from veto import apply_L4_vetoes
 from planner import generate_plans
@@ -64,8 +65,23 @@ class Pipeline:
 
         logger.info(f"流水线启动: {len(stocks)} 只候选股票")
 
-        # Step 1: L1宽筛
-        pool_A = filter_pool_L1(stocks, market_status)
+        # Step 0: Pool 0 全量候选池 (输入即全量)
+        pool_0 = stocks
+        self.snapshot.pool_0 = pool_0
+        logger.info(f"Pool 0 全量候选池: {len(pool_0)} 只")
+
+        # Step 0.5: Pool 1 预筛选
+        pool_1 = filter_pool_1(pool_0)
+        self.snapshot.pool_1 = pool_1
+        excluded_count = len(pool_0) - len(pool_1)
+        logger.info(f"Pool 1 预筛选通过: {len(pool_1)} 只 (排除: {excluded_count} 只)")
+
+        if not pool_1:
+            logger.warning("Pool 1 无通过标的，流水线终止")
+            return []
+
+        # Step 1: L1宽筛 (输入来自 Pool 1)
+        pool_A = filter_pool_L1(pool_1, market_status)
         self.snapshot.pool_a = pool_A
         logger.info(f"L1通过: {len(pool_A)} 只")
 

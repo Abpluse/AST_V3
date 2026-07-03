@@ -45,12 +45,19 @@ class BaostockAdapter(ABC):
     通过 Baostock Python 库获取A股历史行情/财务/行业数据。
     数据格式与其他适配器一致 ({code: {field: value}})，供 Layer 2 FieldMapper 使用。
 
-    注意: Baostock 所有返回值均为字符串，需要在适配器层做类型转换。
+    field_mapping.yaml 字段覆盖:
+      price=close, change_pct=pctChg, turnover=turn, pe_lyr=peTTM
+      is_st 通过 isST 映射到 Stock.is_st
     """
+
+    # 类级 session 管理: 多实例共享同一连接
+    _class_logged_in = False
+    _instance_count = 0
 
     def __init__(self):
         self.source_name = "baostock"
         self._logged_in = False
+        BaostockAdapter._instance_count += 1
         if not HAS_BAOSTOCK:
             logger.warning(
                 "Baostock 未安装, 适配器不可用。"
@@ -62,13 +69,14 @@ class BaostockAdapter(ABC):
     # ──────────────────────────────────────────────
 
     def _ensure_login(self):
-        """懒登录: 首次查询时自动登录"""
+        """懒登录: 首次查询时自动登录 (类级共享)"""
         if not HAS_BAOSTOCK:
             return False
-        if not self._logged_in:
+        if not BaostockAdapter._class_logged_in:
             try:
                 lg = bs.login()
-                self._logged_in = (lg.error_code == '0')
+                BaostockAdapter._class_logged_in = (lg.error_code == '0')
+                self._logged_in = BaostockAdapter._class_logged_in
                 if not self._logged_in:
                     logger.warning(f"Baostock 登录失败: {lg.error_msg}")
                 else:
@@ -76,19 +84,24 @@ class BaostockAdapter(ABC):
             except Exception as e:
                 logger.warning(f"Baostock 登录异常: {e}")
                 return False
+        else:
+            self._logged_in = True
         return self._logged_in
 
     def _ensure_logout(self):
-        """确保登出（可选，在适配器销毁时调用）"""
-        if HAS_BAOSTOCK and self._logged_in:
+        """确保登出（仅当最后一个实例销毁时调用）"""
+        if HAS_BAOSTOCK and BaostockAdapter._class_logged_in:
             try:
                 bs.logout()
             except Exception:
                 pass
+            BaostockAdapter._class_logged_in = False
             self._logged_in = False
 
     def __del__(self):
-        self._ensure_logout()
+        BaostockAdapter._instance_count -= 1
+        if BaostockAdapter._instance_count <= 0:
+            self._ensure_logout()
 
     # ──────────────────────────────────────────────
     # 查询辅助
@@ -260,6 +273,7 @@ class BaostockAdapter(ABC):
 
                 # 取最新一条
                 latest = rows[-1]
+                is_st_str = latest.get("isST", "0")
                 raw = {
                     "price": self._safe_float(latest.get("close")),
                     "change_percent": self._safe_float(latest.get("pctChg")),
@@ -272,7 +286,7 @@ class BaostockAdapter(ABC):
                     "open": self._safe_float(latest.get("open")),
                     "high": self._safe_float(latest.get("high")),
                     "low": self._safe_float(latest.get("low")),
-                    "isST": latest.get("isST", "0"),
+                    "isST": is_st_str == "1",
                 }
                 result[code] = raw
 
@@ -495,7 +509,7 @@ class BaostockAdapter(ABC):
         code = code.strip()
 
         # 如果已经是 baostock 格式, 直接返回
-        if "." in code and code[2] == '.':
+        if len(code) > 2 and "." in code and code[2] == '.':
             return code.lower()
 
         # 转换 'sz000977' → 'sz.000977'

@@ -22,6 +22,9 @@ from typing import Dict, List, Optional
 from models import Stock
 from field_mapper import FieldMapper
 from data_validator import DataValidator
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class DataTransformer:
@@ -89,6 +92,77 @@ class DataTransformer:
             )
             stocks.append(stock)
 
+        return stocks
+
+    def enrich_with_klines(
+        self,
+        stocks: List[Stock],
+        klines_dict: Dict[str, list],
+    ) -> List[Stock]:
+        """
+        从K线数据派生技术指标，填充Stock对象缺失的字段
+
+        当数据源不直接提供MA/KDJ/RSI/MACD等指标时，
+        从K线计算补全。同时根据换手率和成交额计算流通市值。
+
+        Args:
+            stocks: 待填充的Stock列表
+            klines_dict: K线字典 {code: [{date, open, high, low, close, volume, amount}, ...]}
+
+        Returns:
+            填充后的Stock列表
+        """
+        filled_count = 0
+        for stock in stocks:
+            klines = klines_dict.get(stock.code, [])
+            if not klines:
+                continue
+
+            enriched = False
+
+            # MA系列
+            if stock.ma5 is None:
+                ma5 = calculate_ma_from_klines(klines, 5)
+                if ma5 is not None:
+                    stock.ma5 = ma5
+                    stock.ma10 = calculate_ma_from_klines(klines, 10)
+                    stock.ma20 = calculate_ma_from_klines(klines, 20)
+                    enriched = True
+
+            # KDJ
+            if stock.kdj_k is None:
+                kdj = calculate_kdj_from_klines(klines)
+                if kdj:
+                    stock.kdj_k = kdj.get("kdj_k")
+                    stock.kdj_d = kdj.get("kdj_d")
+                    stock.kdj_j = kdj.get("kdj_j")
+                    enriched = True
+
+            # RSI
+            if stock.rsi_6 is None:
+                rsi = calculate_rsi_from_klines(klines)
+                if rsi:
+                    stock.rsi_6 = rsi.get("rsi_6")
+                    enriched = True
+
+            # MACD
+            if stock.dif is None:
+                macd = calculate_macd_from_klines(klines)
+                if macd:
+                    stock.dif = macd.get("dif")
+                    stock.dea = macd.get("dea")
+                    stock.macd_hist = macd.get("macd_hist")
+                    enriched = True
+
+            # 流通市值 = 成交额 / 换手率(%) * 100 (元) → 转亿
+            if stock.circ_market_cap is None and stock.avg_amount is not None and stock.turnover is not None and stock.turnover > 0:
+                stock.circ_market_cap = (stock.avg_amount / (stock.turnover / 100)) / 1e8
+                enriched = True
+
+            if enriched:
+                filled_count += 1
+
+        logger.info(f"K线派生填充: {filled_count}/{len(stocks)} 只股票")
         return stocks
 
     def _build_stock(
@@ -321,3 +395,53 @@ def calculate_atr_from_klines(klines: List[dict], period: int = 14) -> float:
 
     atr = sum(tr_values[-period:]) / period
     return round(atr, 2)
+
+
+def calculate_macd_from_klines(klines: List[dict], fast: int = 12, slow: int = 26, signal: int = 9) -> dict:
+    """
+    从K线数据计算MACD值 (DIF/DEA/MACD柱)
+
+    使用EMA递推算法:
+      EMA_fast = 2/(fast+1) × close + (1-2/(fast+1)) × EMA_fast_prev
+      DIF = EMA_fast - EMA_slow
+      DEA = EMA_signal(DIF)
+      MACD柱 = 2 × (DIF - DEA)
+
+    Args:
+        klines: K线列表 [{date, open, high, low, close, volume}, ...]
+                至少需要 slow+signal 根K线
+        fast: 快线周期，默认12
+        slow: 慢线周期，默认26
+        signal: 信号线周期，默认9
+
+    Returns:
+        {"dif": float, "dea": float, "macd_hist": float} 或空字典
+    """
+    if len(klines) < slow + signal:
+        return {}
+
+    closes = [k["close"] for k in klines]
+
+    def _ema(data: List[float], period: int) -> List[float]:
+        """递推EMA计算"""
+        result = [data[0]]
+        k = 2.0 / (period + 1)
+        for i in range(1, len(data)):
+            result.append(data[i] * k + result[-1] * (1 - k))
+        return result
+
+    ema_fast_arr = _ema(closes, fast)
+    ema_slow_arr = _ema(closes, slow)
+
+    dif_arr = [ema_fast_arr[i] - ema_slow_arr[i] for i in range(len(closes))]
+    dea_arr = _ema(dif_arr, signal)
+
+    dif = dif_arr[-1]
+    dea = dea_arr[-1]
+    macd_hist = 2.0 * (dif - dea)
+
+    return {
+        "dif": round(dif, 4),
+        "dea": round(dea, 4),
+        "macd_hist": round(macd_hist, 4),
+    }

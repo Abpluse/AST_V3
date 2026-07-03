@@ -306,6 +306,10 @@ class PoolSnapshot:
     """
     池快照 - 用于中间结果持久化
     """
+    pool_0: list = field(default_factory=list)
+    """全量候选池 (Pool 0) — 数据源全量采集结果"""
+    pool_1: list = field(default_factory=list)
+    """预筛选池 (Pool 1) — 按可配置条件过滤后的结果"""
     pool_a: list = field(default_factory=list)
     """L1宽筛结果 (<=100只)"""
     pool_b: list = field(default_factory=list)
