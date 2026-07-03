@@ -1,0 +1,13 @@
+schema_version: 1
+module_path: analysis_engine
+title: 股票筛选与评分引擎 (L1-L4 过滤/评分/否决)
+scope:
+    - filters.py
+    - scoring.py
+    - veto.py
+    - technical_indicators.py
+source_files: []
+depends_on: []
+related_to:
+    - path: core_pipeline
+    - path: tests

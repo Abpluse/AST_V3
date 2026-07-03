@@ -1,9 +1,0 @@
-schema_version: 1
-module_path: logging_system
-title: 基于标准库 logging 的轻量级日志系统
-scope: []
-source_files:
-    - run.py
-    - pipeline.py
-depends_on: []
-related_to: []

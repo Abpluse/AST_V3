@@ -1,0 +1,13 @@
+schema_version: 1
+module_path: logging_system
+title: 基于标准库 logging 的扁平化日志体系
+scope: []
+source_files:
+    - run.py
+    - pipeline.py
+    - adapters/tdx2db_adapter.py
+    - adapters/baostock_adapter.py
+    - adapters/zzshare_adapter.py
+    - data_source_manager.py
+depends_on: []
+related_to: []

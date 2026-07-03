@@ -1,0 +1,96 @@
+schema_version: 1
+module_path: ""
+title: AST_V3 A股量化选股系统（扁平脚本工程）
+scope:
+    - _tdx_test.json
+    - _write_yaml.py
+    - .idea\.gitignore
+    - .idea\AST_V3.iml
+    - .idea\inspectionProfiles\profiles_settings.xml
+    - .idea\modules.xml
+    - .idea\vcs.xml
+    - .qoder\repowiki\knowledge\zh\A股量化选股系统核心引擎\_module.yaml
+    - .qoder\repowiki\knowledge\zh\A股量化选股系统核心引擎\技术栈.md
+    - .qoder\repowiki\knowledge\zh\A股量化选股系统核心引擎\架构设计.md
+    - .qoder\repowiki\knowledge\zh\A股量化选股系统核心引擎\概述.md
+    - .qoder\repowiki\knowledge\zh\A股量化选股系统核心引擎\特殊配置与命令.md
+    - .qoder\repowiki\knowledge\zh\A股量化选股系统核心引擎\编码规范.md
+    - .qoder\repowiki\knowledge\zh\_index.yaml
+    - .qoder\repowiki\knowledge\zh\依赖管理：无声明式依赖清单的扁平脚本工程\_module.yaml
+    - .qoder\repowiki\knowledge\zh\依赖管理：无声明式依赖清单的扁平脚本工程\dependency_management.md
+    - .qoder\repowiki\knowledge\zh\前端样式系统：本仓库不涉及前端样式\_module.yaml
+    - .qoder\repowiki\knowledge\zh\前端样式系统：本仓库不涉及前端样式\frontend_style.md
+    - .qoder\repowiki\knowledge\zh\基于标准库 logging 的轻量级日志系统\_module.yaml
+    - .qoder\repowiki\knowledge\zh\基于标准库 logging 的轻量级日志系统\logging_system.md
+    - .qoder\repowiki\knowledge\zh\构建系统：无专用构建配置（纯脚本型项目）\_module.yaml
+    - .qoder\repowiki\knowledge\zh\构建系统：无专用构建配置（纯脚本型项目）\build_system.md
+    - .qoder\repowiki\knowledge\zh\配置系统：常量集中 + YAML 驱动 + 命令行参数三层架构\_module.yaml
+    - .qoder\repowiki\knowledge\zh\配置系统：常量集中 + YAML 驱动 + 命令行参数三层架构\configuration_system.md
+    - .qoder\repowiki\knowledge\zh\错误处理：基于日志与空结果短路，无统一异常体系\_module.yaml
+    - .qoder\repowiki\knowledge\zh\错误处理：基于日志与空结果短路，无统一异常体系\error_handling.md
+    - .qoder\repowiki\zh\content\API参考文档\API参考文档.md
+    - .qoder\repowiki\zh\content\API参考文档\Pipeline类API.md
+    - .qoder\repowiki\zh\content\API参考文档\否决系统API.md
+    - .qoder\repowiki\zh\content\API参考文档\报告生成API.md
+    - .qoder\repowiki\zh\content\API参考文档\操作计划API.md
+    - .qoder\repowiki\zh\content\API参考文档\数据转换API.md
+    - .qoder\repowiki\zh\content\API参考文档\筛选过滤API.md
+    - .qoder\repowiki\zh\content\API参考文档\评分系统API.md
+    - .qoder\repowiki\zh\content\核心模块详解\否决系统.md
+    - .qoder\repowiki\zh\content\核心模块详解\报告系统.md
+    - .qoder\repowiki\zh\content\核心模块详解\操作计划生成.md
+    - .qoder\repowiki\zh\content\核心模块详解\数据模型层.md
+    - .qoder\repowiki\zh\content\核心模块详解\数据获取与转换层.md
+    - .qoder\repowiki\zh\content\核心模块详解\核心模块详解.md
+    - .qoder\repowiki\zh\content\核心模块详解\流水线编排.md
+    - .qoder\repowiki\zh\content\核心模块详解\筛选过滤层.md
+    - .qoder\repowiki\zh\content\核心模块详解\评分系统.md
+    - .qoder\repowiki\zh\content\测试框架.md
+    - .qoder\repowiki\zh\content\部署与运维.md
+    - .qoder\repowiki\zh\content\配置管理\全局配置参数.md
+    - .qoder\repowiki\zh\content\配置管理\字段映射配置.md
+    - .qoder\repowiki\zh\content\配置管理\数据源配置.md
+    - .qoder\repowiki\zh\content\配置管理\配置管理.md
+    - .qoder\repowiki\zh\content\项目概述\快速开始指南.md
+    - .qoder\repowiki\zh\content\项目概述\架构设计概览.md
+    - .qoder\repowiki\zh\content\项目概述\核心特性说明\9维加权评分模型\9维加权评分模型.md
+    - .qoder\repowiki\zh\content\项目概述\核心特性说明\9维加权评分模型\M39资金分级机制.md
+    - .qoder\repowiki\zh\content\项目概述\核心特性说明\9维加权评分模型\九大评分维度详解.md
+    - .qoder\repowiki\zh\content\项目概述\核心特性说明\9维加权评分模型\修正机制(M50_M51_M22).md
+    - .qoder\repowiki\zh\content\项目概述\核心特性说明\否决规则系统.md
+    - .qoder\repowiki\zh\content\项目概述\核心特性说明\多层筛选机制\L1宽筛三级兜底逻辑.md
+    - .qoder\repowiki\zh\content\项目概述\核心特性说明\多层筛选机制\L2快筛六级排除规则.md
+    - .qoder\repowiki\zh\content\项目概述\核心特性说明\多层筛选机制\前置排除规则详解.md
+    - .qoder\repowiki\zh\content\项目概述\核心特性说明\多层筛选机制\多层筛选机制.md
+    - .qoder\repowiki\zh\content\项目概述\核心特性说明\智能操作计划生成\三档止盈策略.md
+    - .qoder\repowiki\zh\content\项目概述\核心特性说明\智能操作计划生成\仓位管理算法.md
+    - .qoder\repowiki\zh\content\项目概述\核心特性说明\智能操作计划生成\四层次损机制.md
+    - .qoder\repowiki\zh\content\项目概述\核心特性说明\智能操作计划生成\建仓价计算策略.md
+    - .qoder\repowiki\zh\content\项目概述\核心特性说明\智能操作计划生成\智能操作计划生成.md
+    - .qoder\repowiki\zh\content\项目概述\核心特性说明\核心特性说明.md
+    - .qoder\repowiki\zh\content\项目概述\系统介绍与目标.md
+    - .qoder\repowiki\zh\content\项目概述\项目概述.md
+    - .qoder\repowiki\zh\meta\repowiki-metadata.json
+    - .qoder\specs\spec_task-8e1.md
+    - adapters\__init__.py
+    - adapters\baostock_adapter.py
+    - adapters\tdx2db_adapter.py
+    - adapters\zzshare_adapter.py
+    - config.yaml
+    - docs\INTERFACE_MAP.md
+    - field_mapper.py
+    - tests\__init__.py
+    - tests\test_baostock_adapter.py
+    - tests\test_config.py
+    - tests\test_data_validator.py
+    - tests\test_field_mapper.py
+    - tests\test_filters_L1.py
+    - tests\test_filters_L2.py
+    - tests\test_pipeline.py
+    - tests\test_planner.py
+    - tests\test_scoring.py
+    - tests\test_veto.py
+    - tests\test_zzshare_adapter.py
+source_files: []
+depends_on: []
+related_to: []

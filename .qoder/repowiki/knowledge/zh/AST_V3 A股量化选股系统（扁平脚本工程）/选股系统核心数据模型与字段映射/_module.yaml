@@ -1,0 +1,12 @@
+schema_version: 1
+module_path: domain_models
+title: 选股系统核心数据模型与字段映射
+scope:
+    - models.py
+    - field_mapping.py
+    - field_mapping.yaml
+source_files: []
+depends_on: []
+related_to:
+    - path: core_pipeline
+    - path: reporting

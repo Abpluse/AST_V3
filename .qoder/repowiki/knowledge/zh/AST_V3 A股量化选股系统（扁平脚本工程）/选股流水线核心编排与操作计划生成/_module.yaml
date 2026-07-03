@@ -1,0 +1,14 @@
+schema_version: 1
+module_path: core_pipeline
+title: 选股流水线核心编排与操作计划生成
+scope:
+    - pipeline.py
+    - planner.py
+    - run.py
+source_files: []
+depends_on: []
+related_to:
+    - path: analysis_engine
+    - path: domain_models
+    - path: reporting
+    - path: tests

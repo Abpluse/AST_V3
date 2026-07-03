@@ -1,0 +1,11 @@
+schema_version: 1
+module_path: dependency_management
+title: 依赖管理 — 扁平脚本工程无包管理器，纯 Python 标准库加第三方运行时安装
+scope: []
+source_files:
+    - config.py
+    - adapters/baostock_adapter.py
+    - adapters/tdx2db_adapter.py
+    - adapters/zzshare_adapter.py
+depends_on: []
+related_to: []

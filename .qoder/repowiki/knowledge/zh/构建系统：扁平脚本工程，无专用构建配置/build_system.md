@@ -1,0 +1,1 @@
+该仓库为纯 Python 脚本式 A 股量化选股系统，采用扁平目录组织（所有核心模块位于根目录），未包含任何构建系统相关文件或配置。经检索未发现以下常见构建工件：Makefile、Dockerfile、build.sh、setup.py、pyproject.toml、requirements.txt、tox.ini、pytest.ini、setup.cfg 等。项目运行方式直接通过 `python run.py` 或 `python -m pipeline` 执行入口脚本，依赖管理由用户自行在本地环境安装，测试使用 pytest 但无集中配置文件。因此本仓库不存在可归纳的构建系统模式。

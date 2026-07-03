@@ -1,0 +1,11 @@
+schema_version: 1
+module_path: config_and_sources
+title: 全局配置与数据源管理
+scope:
+    - config.py
+    - data_source_manager.py
+    - data_sources.yaml
+source_files: []
+depends_on: []
+related_to:
+    - path: adapters

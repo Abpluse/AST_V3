@@ -1,0 +1,12 @@
+schema_version: 1
+module_path: reporting
+title: 选股报告生成与数据转换校验
+scope:
+    - report.py
+    - data_transformer.py
+    - data_validator.py
+source_files: []
+depends_on: []
+related_to:
+    - path: core_pipeline
+    - path: domain_models

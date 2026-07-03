@@ -1,0 +1,13 @@
+schema_version: 1
+module_path: configuration_system
+title: 配置系统 — YAML驱动 + 硬编码回退的多层配置体系
+scope: []
+source_files:
+    - config.py
+    - config.yaml
+    - data_sources.yaml
+    - data_source_manager.py
+    - field_mapping.yaml
+    - field_mapping.py
+depends_on: []
+related_to: []

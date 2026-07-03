@@ -1,0 +1,7 @@
+schema_version: 1
+module_path: build_system
+title: 构建系统：扁平脚本工程，无专用构建配置
+scope: []
+source_files: []
+depends_on: []
+related_to: []

@@ -1,0 +1,1 @@
+本仓库是一个纯后端的 A 股量化选股 Python 脚本工程，采用扁平文件组织方式，不包含任何前端代码、CSS/SCSS/Tailwind 样式文件、HTML 模板或 UI 组件库引用。系统的“输出展示”完全通过命令行运行后生成 Markdown 文本报告（`candidate_pool.md`、`tomorrow_plan.md`）和 JSON 快照文件，由 `report.py` 中的字符串拼接实现，未使用任何前端样式框架或主题系统。因此该类别不适用于此仓库。
